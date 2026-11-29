@@ -1,0 +1,66 @@
+name: CI (unit, integration, performance)
+
+# Runs the full test suite on every push and pull request. The Pages deploy
+# (deploy.yml) has its own gate; this workflow gives reviewers the full report.
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Unit tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npx vitest run --reporter=default --reporter=junit --outputFile=test-results/unit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: unit-results, path: test-results/unit.xml }
+
+  integration:
+    name: Integration tests (phone + desktop)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report, path: playwright-report, retention-days: 14 }
+
+  performance:
+    name: Performance (Lighthouse, budgets, chat speed)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run performance suite
+        run: |
+          export CHROME_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")
+          node scripts/perf.mjs | tee perf.txt
+      - name: Summary
+        if: always()
+        run: |
+          { echo '### Performance results'; echo '```'; cat perf.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: lighthouse-reports, path: docs/perf }

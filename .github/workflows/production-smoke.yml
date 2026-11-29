@@ -1,0 +1,53 @@
+name: Production smoke test
+
+# Read-only checks against the live site: every page opens from a direct
+# link, filters survive the GitHub Pages redirect, languages switch, the chat
+# assistant answers, and the chat service accepts only the festival's origin.
+# Runs after every Pages deploy, every morning, and on demand.
+on:
+  workflow_run:
+    workflows: ["Build and deploy to GitHub Pages"]
+    types: [completed]
+  schedule:
+    - cron: "17 13 * * *" # 7:17 AM Central (standard time)
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Site to test (defaults to the GitHub Pages URL)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      PROD_URL: ${{ inputs.url || vars.PROD_URL || 'https://alexorr2142-sudo.github.io/midsouthlunar/' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Give the Pages CDN a moment to pick up a fresh deploy
+        if: github.event_name == 'workflow_run'
+        run: sleep 45
+      - name: Smoke test ${{ env.PROD_URL }}
+        run: npx playwright test -c playwright.prod.config.js
+      - name: Summary
+        if: always()
+        run: |
+          node -e "
+            const r = require('./test-results/prod.json'); const rows = [];
+            const walk = (s) => { for (const sp of s.specs || []) for (const t of sp.tests) rows.push([sp.title, t.projectName, t.results.at(-1)?.status]); (s.suites || []).forEach(walk) };
+            r.suites.forEach(walk);
+            const ok = rows.filter((x) => x[2] === 'passed').length;
+            console.log('### Production smoke test: ' + ok + ' of ' + rows.length + ' passed\n\nSite: ' + process.env.PROD_URL + '\n\n| Check | Device | Result |\n|---|---|---|');
+            for (const [n, p, s] of rows) console.log('| ' + n + ' | ' + p + ' | ' + (s === 'passed' ? 'pass' : s) + ' |');
+          " >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: production-smoke-report, path: playwright-report-prod, retention-days: 30 }
