@@ -24,11 +24,11 @@ const NAV = [
 function Wordmark() {
   const { t, lang } = useLang()
   return (
-    <NavLink to="/" className="flex min-w-0 flex-1 items-center gap-3 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 rounded-lg" aria-label={t('site.name')}>
+    <NavLink to="/" className="flex min-w-0 flex-1 items-center gap-3 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 rounded-lg">
       <span className="lantern" aria-hidden="true" />
       <span className="min-w-0 leading-tight">
         <span className="block truncate font-display font-bold text-base sm:text-lg md:text-xl text-white">{t('site.name')}</span>
-        <span className="hidden sm:block text-xs text-gold-light tracking-widest uppercase">{lang === 'en' ? '中南农历新年' : 'Mid-South Lunar New Year'} · {event.year}</span>
+        <span className="hidden sm:block text-xs text-gold-light tracking-widest uppercase" lang={lang === 'en' ? 'zh-Hans' : 'en'}>{lang === 'en' ? '中南农历新年' : 'Mid-South Lunar New Year'} · {event.year}</span>
       </span>
     </NavLink>
   )
@@ -37,7 +37,7 @@ function Wordmark() {
 /**
  * Language switcher: a native <select> styled as a gold pill. A select works
  * with keyboard, screen readers, and phones without any custom menu code,
- * and supports all seven site languages.
+ * and supports all nine site languages.
  */
 export function LangToggle({ className = '' }) {
   const { t, lang, setLang, langs } = useLang()

@@ -54,14 +54,14 @@ export function modelList(primary, fallbacks) {
 export function trimGrounding(facts, lang = 'en') {
   const keep = new Set(['en', lang])
   const isLangMap = (o) => o && typeof o === 'object' && !Array.isArray(o) && 'en' in o && Object.keys(o).every((k) => CHAT_LANGS.includes(k))
-  const walk = (value, key) => {
+  const walk = (value) => {
     if (Array.isArray(value)) return value.map((v) => walk(v))
     if (!value || typeof value !== 'object') return value
     if (isLangMap(value)) return Object.fromEntries(Object.entries(value).filter(([k]) => keep.has(k)))
     const out = {}
     for (const [k, v] of Object.entries(value)) {
       if (k === 'keywords' || k === '_meta') continue
-      out[k] = walk(v, k)
+      out[k] = walk(v)
     }
     return out
   }

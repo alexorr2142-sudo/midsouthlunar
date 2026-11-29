@@ -128,8 +128,16 @@
         "a": "Los precios se anunciarán próximamente. Habrá tarifas para niños."
       },
       {
+        "q": "¿Dónde estaciono y cuánto cuesta?",
+        "a": "El estacionamiento es gratuito en los lotes principales de Agricenter sobre Walnut Grove Road. El estacionamiento accesible y la zona de ascenso y descenso están junto a la entrada principal, y la recogida de viajes compartidos es en el lote norte."
+      },
+      {
         "q": "¿El festival es bajo techo?",
         "a": "La mayoría de las actividades son bajo techo en Agricenter International. El paseo de faroles es al aire libre; abrígate para el clima de febrero."
+      },
+      {
+        "q": "¿Qué comida habrá?",
+        "a": "La zona gastronómica tendrá dumplings, dim sum, hot pot, té y dulces de Año Nuevo de vendedores locales. Consulta la lista preliminar en la página de Expositores y busca por platillo."
       },
       {
         "q": "¿Puedo pagar en efectivo?",
@@ -140,11 +148,20 @@
         "a": "Sí. El Jardín Familiar ofrece juegos, manualidades, pintura facial y sobres rojos durante todo el día."
       },
       {
+        "q": "¿El festival es accesible en silla de ruedas?",
+        "a": "Sí. Todas las áreas están en un solo nivel, hay baños accesibles en cada sala, los animales de servicio son bienvenidos y hay una sala tranquila disponible en el puesto de información."
+      },
+      {
         "q": "¿Qué pasa si hace mal tiempo?",
         "a": "El festival se celebra con lluvia o sol. Consulta este sitio y nuestras redes sociales para conocer los cambios."
       }
     ],
-    "ticketPending": "El enlace para comprar entradas de 2027 se anunciará próximamente."
+    "ticketPending": "El enlace para comprar entradas de 2027 se anunciará próximamente.",
+    "zonesTitle": "Plano del festival",
+    "zonesNote": "Plano preliminar, sin escala. El mapa final lo publicará MCCC cerca del festival.",
+    "zonesAreas": "Áreas del festival",
+    "zonesArrival": "Al llegar",
+    "zonesSeeSchedule": "Qué hay aquí"
   },
   "involved": {
     "title": "Participa",

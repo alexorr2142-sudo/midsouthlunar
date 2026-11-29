@@ -32,6 +32,36 @@
       }
     },
     {
+      "id": "d1-market",
+      "day": "day1",
+      "start": "10:00",
+      "end": "21:00",
+      "stage": "market",
+      "type": "culture",
+      "title": {
+        "en": "New Year Market: Decorations, Crafts, and Gifts",
+        "zh": "年货市集：装饰、手工艺品与礼品",
+        "zh-Hant": "年貨市集：裝飾、手工藝品與禮品",
+        "th": "ตลาดปีใหม่: ของตกแต่ง งานฝีมือ และของขวัญ",
+        "vi": "Chợ Tết: đồ trang trí, đồ thủ công và quà tặng",
+        "ko": "설 장터: 장식품, 공예품, 선물",
+        "ja": "正月マーケット：飾り・工芸品・ギフト",
+        "es": "Mercado de Año Nuevo: adornos, artesanías y regalos",
+        "hi": "नववर्ष बाज़ार: सजावट, हस्तशिल्प और उपहार"
+      },
+      "description": {
+        "en": "Browse 20 craft booths for lanterns, paper-cuts, spring couplets, and Year of the Goat gifts.",
+        "zh": "逛逛 20 个手工艺摊位，选购灯笼、剪纸、春联和羊年礼品。",
+        "zh-Hant": "逛逛 20 個手工藝攤位，選購燈籠、剪紙、春聯和羊年禮品。",
+        "th": "เลือกซื้อโคมไฟ งานตัดกระดาษ คำอวยพรตรุษจีน และของขวัญปีมะแม จาก 20 ร้านหัตถกรรม",
+        "vi": "Dạo 20 gian hàng thủ công để mua đèn lồng, tranh cắt giấy, câu đối và quà Năm Mùi.",
+        "ko": "20개 공예 부스에서 등불, 전지 공예, 춘련, 양의 해 선물을 둘러보세요.",
+        "ja": "20の工芸ブースで提灯、切り絵、春聯、未年のギフトを探せます。",
+        "es": "Recorre 20 puestos de artesanía con faroles, papel recortado, coplas de primavera y regalos del Año de la Cabra.",
+        "hi": "20 हस्तशिल्प स्टॉलों पर लालटेन, कागज़ की कटाई, बसंत दोहे और बकरी वर्ष के उपहार देखें।"
+      }
+    },
+    {
       "id": "d1-lion",
       "day": "day1",
       "start": "11:00",
@@ -419,6 +449,36 @@
         "th": "การเชิดสิงโตและคำอวยพรปีใหม่จากผู้ใหญ่ในชุมชน",
         "es": "Danza del león y buenos deseos de las personas mayores de la comunidad.",
         "hi": "शेर नृत्य के साथ समुदाय के वरिष्ठों की शुभकामनाएँ।"
+      }
+    },
+    {
+      "id": "d2-market",
+      "day": "day2",
+      "start": "10:00",
+      "end": "21:00",
+      "stage": "market",
+      "type": "culture",
+      "title": {
+        "en": "New Year Market: Decorations, Crafts, and Gifts",
+        "zh": "年货市集：装饰、手工艺品与礼品",
+        "zh-Hant": "年貨市集：裝飾、手工藝品與禮品",
+        "th": "ตลาดปีใหม่: ของตกแต่ง งานฝีมือ และของขวัญ",
+        "vi": "Chợ Tết: đồ trang trí, đồ thủ công và quà tặng",
+        "ko": "설 장터: 장식품, 공예품, 선물",
+        "ja": "正月マーケット：飾り・工芸品・ギフト",
+        "es": "Mercado de Año Nuevo: adornos, artesanías y regalos",
+        "hi": "नववर्ष बाज़ार: सजावट, हस्तशिल्प और उपहार"
+      },
+      "description": {
+        "en": "Last chance for New Year decorations, handmade crafts, and Year of the Goat gifts.",
+        "zh": "选购新年装饰、手工艺品和羊年礼品的最后机会。",
+        "zh-Hant": "選購新年裝飾、手工藝品和羊年禮品的最後機會。",
+        "th": "โอกาสสุดท้ายในการซื้อของตกแต่งปีใหม่ งานฝีมือ และของขวัญปีมะแม",
+        "vi": "Cơ hội cuối để mua đồ trang trí Tết, đồ thủ công và quà Năm Mùi.",
+        "ko": "설 장식품, 수공예품, 양의 해 선물을 살 마지막 기회입니다.",
+        "ja": "お正月飾り、手工芸品、未年のギフトを買える最後のチャンスです。",
+        "es": "Última oportunidad para comprar adornos de Año Nuevo, artesanías y regalos del Año de la Cabra.",
+        "hi": "नववर्ष की सजावट, हस्तशिल्प और बकरी वर्ष के उपहार खरीदने का आखिरी मौका।"
       }
     },
     {

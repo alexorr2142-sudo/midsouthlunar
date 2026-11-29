@@ -49,15 +49,18 @@ export function bundledGrounding(lang = 'en') {
 export function createWorkerHandler({ limiter = createLimiter(), fetchImpl } = {}) {
   return async (request, env = {}) => {
     const origin = request.headers.get('origin')
+    const origins = allowedOrigins(env.ALLOWED_ORIGINS)
+    // Only echo an origin we accept. Echoing every origin (as before, D-20) let
+    // any website read this service's error replies.
+    const corsOrigin = origin && origins.has(origin) ? origin : null
     const reply = (status, body, extra = {}) => new Response(status === 204 ? null : JSON.stringify(body), {
       status,
-      headers: { ...JSON_HEADERS, ...(origin ? { 'Access-Control-Allow-Origin': origin } : {}), ...extra },
+      headers: { ...JSON_HEADERS, ...(corsOrigin ? { 'Access-Control-Allow-Origin': corsOrigin } : {}), ...extra },
     })
     let release
     try {
       const path = new URL(request.url).pathname
       if (!['/api/chat', '/api/chat/status'].includes(path)) return reply(404, { error: 'not_found' })
-      const origins = allowedOrigins(env.ALLOWED_ORIGINS)
       if (origin && !origins.has(origin)) throw new ChatError(403, 'origin_not_allowed')
       const service = createChatService({ apiKey: env.GEMINI_API_KEY || '', model: env.GEMINI_MODEL || undefined, fallbackModels: env.GEMINI_FALLBACK_MODELS ?? undefined, getGrounding: bundledGrounding, ...(fetchImpl ? { fetchImpl } : {}) })
       if (request.method === 'OPTIONS') {

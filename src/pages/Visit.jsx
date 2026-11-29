@@ -2,6 +2,7 @@ import { useLang } from '../i18n/LanguageContext'
 import event from '../data/event.json'
 import Icon from '../components/Icon'
 import { externalLink } from '../lib/links'
+import VenueMap from '../components/VenueMap'
 
 export default function Visit() {
   const { t, pick } = useLang()
@@ -44,6 +45,8 @@ export default function Visit() {
           )}
         </div>
       </section>
+
+      <VenueMap />
 
       <section className="mt-12" aria-labelledby="faq">
         <h2 id="faq" className="font-display text-2xl font-bold text-red-dark">{t('visit.faqTitle')}</h2>

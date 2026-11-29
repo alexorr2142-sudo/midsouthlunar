@@ -128,8 +128,16 @@
         "a": "Giá vé sẽ được công bố. Có giá vé trẻ em."
       },
       {
+        "q": "Đỗ xe ở đâu, có mất phí không?",
+        "a": "Đỗ xe miễn phí tại các bãi chính của Agricenter trên đường Walnut Grove. Chỗ đỗ xe cho người khuyết tật và khu thả khách ở cạnh lối vào chính; điểm đón xe công nghệ ở bãi phía bắc."
+      },
+      {
         "q": "Lễ hội diễn ra trong nhà?",
         "a": "Hầu hết hoạt động diễn ra trong nhà tại Agricenter International. Đường hoa đăng ở ngoài trời, hãy mặc ấm."
+      },
+      {
+        "q": "Có những món ăn gì?",
+        "a": "Khu ẩm thực có sủi cảo, dim sum, lẩu, trà và bánh kẹo Tết từ các gian hàng địa phương. Xem danh sách sơ bộ và tìm theo món trên trang “Gian hàng”."
       },
       {
         "q": "Có thể trả tiền mặt không?",
@@ -140,11 +148,20 @@
         "a": "Có. Vườn gia đình có trò chơi, thủ công, vẽ mặt và lì xì cả ngày."
       },
       {
+        "q": "Lễ hội có thuận tiện cho xe lăn không?",
+        "a": "Có. Tất cả khu vực đều nằm trên một tầng, mỗi sảnh đều có nhà vệ sinh cho người khuyết tật, động vật phục vụ được chào đón, và có phòng yên tĩnh tại quầy thông tin khi cần."
+      },
+      {
         "q": "Nếu thời tiết xấu thì sao?",
         "a": "Lễ hội diễn ra bất kể mưa nắng. Theo dõi trang này và mạng xã hội để biết thay đổi."
       }
     ],
-    "ticketPending": "Liên kết bán vé năm 2027 sẽ được công bố."
+    "ticketPending": "Liên kết bán vé năm 2027 sẽ được công bố.",
+    "zonesTitle": "Sơ đồ lễ hội",
+    "zonesNote": "Bố cục sơ bộ, không theo tỷ lệ. Bản đồ chính thức sẽ do MCCC cung cấp gần ngày lễ hội.",
+    "zonesAreas": "Khu vực lễ hội",
+    "zonesArrival": "Khi đến nơi",
+    "zonesSeeSchedule": "Xem lịch tại đây"
   },
   "involved": {
     "title": "Tham gia",

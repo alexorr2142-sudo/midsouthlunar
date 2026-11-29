@@ -128,8 +128,16 @@
         "a": "Ticket pricing will be announced. Children's pricing will be available."
       },
       {
+        "q": "Where do I park, and does it cost anything?",
+        "a": "Parking is free in the main Agricenter lots off Walnut Grove Road. Accessible parking and a drop-off zone are by the main entrance, and rideshare pick-up is at the north lot."
+      },
+      {
         "q": "Is the festival indoors?",
         "a": "Most activities are indoors at Agricenter International. The lantern walk is outdoors, so dress for February weather."
+      },
+      {
+        "q": "What food will there be?",
+        "a": "The Food Hall has dumplings, dim sum, hot pot, tea, and New Year sweets from local vendors. See the preliminary list on the Vendors page and search by dish."
       },
       {
         "q": "Can I pay with cash?",
@@ -140,11 +148,20 @@
         "a": "Yes. The Family Garden has games, crafts, face painting, and red envelopes all day."
       },
       {
+        "q": "Is the festival wheelchair accessible?",
+        "a": "Yes. All festival areas are on one level, accessible restrooms are in every hall, service animals are welcome, and a quiet room is available at the information booth."
+      },
+      {
         "q": "What if the weather is bad?",
         "a": "The festival runs rain or shine. Check this site and our social media for any changes."
       }
     ],
-    "ticketPending": "2027 ticket sales link will be announced."
+    "ticketPending": "2027 ticket sales link will be announced.",
+    "zonesTitle": "Festival layout",
+    "zonesNote": "Preliminary layout, not to scale. The final map comes from MCCC closer to the festival.",
+    "zonesAreas": "Festival areas",
+    "zonesArrival": "Arriving",
+    "zonesSeeSchedule": "What's on here"
   },
   "involved": {
     "title": "Get Involved",

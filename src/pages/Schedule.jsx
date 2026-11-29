@@ -14,11 +14,14 @@ const TYPE_ICON = { performance: 'drum', food: 'dumpling', culture: 'brush', fam
 export default function Schedule() {
   const { t, lang, pick } = useLang()
   const [params, setParams] = useSearchParams()
-  const filters = { day: params.get('day') || 'all', stage: params.get('stage') || 'all', type: params.get('type') || 'all' }
+  const day = params.get('day') || 'all'
+  const stage = params.get('stage') || 'all'
+  const type = params.get('type') || 'all'
+  const filters = { day, stage, type }
   const set = (k) => (v) => { const p = new URLSearchParams(params); if (v === 'all') p.delete(k); else p.set(k, v); setParams(p, { replace: true }) }
   const clear = () => setParams({}, { replace: true })
 
-  const items = useMemo(() => filterSchedule(schedule.items, filters), [filters.day, filters.stage, filters.type])
+  const items = useMemo(() => filterSchedule(schedule.items, { day, stage, type }), [day, stage, type])
   const byDay = event.days.map((d) => ({ day: d, items: items.filter((it) => it.day === d.id) })).filter((g) => g.items.length)
 
   return (

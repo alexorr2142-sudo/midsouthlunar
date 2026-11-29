@@ -231,15 +231,38 @@ for (const [code, locale] of Object.entries(extraLocales)) {
 }
 
 // ---------- helpers ----------
+// Latin keywords match whole words, with a few English suffixes. This used to
+// build a Unicode-property RegExp per keyword per question; compiling those
+// thousands of patterns made the first answer in a session take about a
+// second (PT-4, defect D-19). Now both sides are reduced to space-separated
+// words once and compared with plain string search.
+const LATIN = /^[\p{Script=Latin}\p{M}\d\s'’-]+$/u
+const NON_WORD = /[^\p{L}\p{N}\p{M}]+/gu
+const SUFFIXES = ['', 's', 'es', 'ing', 'ed']
+const KEYS = new Map()
+function keyFor(keyword) {
+  let k = KEYS.get(keyword)
+  if (k) return k
+  const n = normalize(keyword)
+  if (!n) k = { empty: true }
+  else if (LATIN.test(n)) {
+    const words = n.replace(NON_WORD, ' ').trim()
+    k = { latin: true, needles: SUFFIXES.map((x) => ` ${words}${x} `) }
+  } else k = { text: n }
+  KEYS.set(keyword, k)
+  return k
+}
+let lastQ = null, lastPadded = ''
+function padded(q) {
+  if (q !== lastQ) { lastQ = q; lastPadded = ` ${q.replace(NON_WORD, ' ').trim()} ` }
+  return lastPadded
+}
 export function hasKeyword(q, keyword) {
-  const k = normalize(keyword)
-  if (!k) return false
-  if (/^[\p{Script=Latin}\p{M}\d\s'’-]+$/u.test(k)) {
-    const escaped = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?:s|es|ing|ed)?(?![\\p{L}\\p{N}])`, 'u').test(q)
-  }
+  const k = keyFor(keyword)
+  if (k.empty) return false
+  if (k.latin) { const p = padded(q); return k.needles.some((n) => p.includes(n)) }
   // CJK/Thai words and Korean stems attach to particles; keep substring matching.
-  return q.includes(k)
+  return q.includes(k.text)
 }
 function hasAny(q, list) { return list.some((k) => hasKeyword(q, k)) }
 function anyLang(q, table) { return CHAT_LANGS.some((l) => hasAny(q, table[l] || [])) }

@@ -231,5 +231,136 @@
       "es": "Cultura",
       "hi": "सांस्कृतिक"
     }
+  },
+  "venueMap": {
+    "zones": [
+      {
+        "n": 1,
+        "stage": "main",
+        "x": 20,
+        "y": 60,
+        "w": 170,
+        "h": 110
+      },
+      {
+        "n": 2,
+        "stage": "pavilion",
+        "x": 200,
+        "y": 60,
+        "w": 100,
+        "h": 110
+      },
+      {
+        "n": 3,
+        "stage": "food",
+        "x": 20,
+        "y": 180,
+        "w": 120,
+        "h": 60
+      },
+      {
+        "n": 4,
+        "stage": "market",
+        "x": 150,
+        "y": 180,
+        "w": 150,
+        "h": 60
+      },
+      {
+        "n": 5,
+        "stage": "garden",
+        "x": 310,
+        "y": 60,
+        "w": 70,
+        "h": 180
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "entrance",
+        "mark": "A",
+        "x": 225,
+        "y": 252,
+        "label": {
+          "en": "Main entrance",
+          "zh": "主入口",
+          "zh-Hant": "主入口",
+          "th": "ทางเข้าหลัก",
+          "vi": "Lối vào chính",
+          "ko": "정문",
+          "ja": "正面入口",
+          "es": "Entrada principal",
+          "hi": "मुख्य प्रवेश द्वार"
+        }
+      },
+      {
+        "id": "info",
+        "mark": "B",
+        "x": 225,
+        "y": 210,
+        "label": {
+          "en": "Information booth",
+          "zh": "信息台",
+          "zh-Hant": "資訊台",
+          "th": "จุดประชาสัมพันธ์",
+          "vi": "Quầy thông tin",
+          "ko": "안내 데스크",
+          "ja": "インフォメーション",
+          "es": "Puesto de información",
+          "hi": "सूचना केंद्र"
+        }
+      },
+      {
+        "id": "dropoff",
+        "mark": "C",
+        "x": 290,
+        "y": 272,
+        "label": {
+          "en": "Accessible parking and drop-off",
+          "zh": "无障碍停车与下车区",
+          "zh-Hant": "無障礙停車與下車區",
+          "th": "ที่จอดรถและจุดรับส่งสำหรับผู้พิการ",
+          "vi": "Đỗ xe và thả khách cho người khuyết tật",
+          "ko": "장애인 주차 및 승하차 구역",
+          "ja": "車いす用駐車場・乗降場",
+          "es": "Estacionamiento accesible y zona de descenso",
+          "hi": "सुलभ पार्किंग और ड्रॉप-ऑफ़"
+        }
+      },
+      {
+        "id": "parking",
+        "mark": "D",
+        "x": 100,
+        "y": 278,
+        "label": {
+          "en": "Free parking (main lots)",
+          "zh": "免费停车场（主停车场）",
+          "zh-Hant": "免費停車場（主停車場）",
+          "th": "ที่จอดรถฟรี (ลานจอดหลัก)",
+          "vi": "Bãi đỗ xe miễn phí (bãi chính)",
+          "ko": "무료 주차장 (주 주차장)",
+          "ja": "無料駐車場（メイン）",
+          "es": "Estacionamiento gratuito (lotes principales)",
+          "hi": "निःशुल्क पार्किंग (मुख्य स्थल)"
+        }
+      },
+      {
+        "id": "rideshare",
+        "mark": "E",
+        "x": 200,
+        "y": 25,
+        "label": {
+          "en": "Rideshare pick-up (north lot)",
+          "zh": "网约车上车点（北停车场）",
+          "zh-Hant": "叫車上車點（北停車場）",
+          "th": "จุดรับรถแอป (ลานจอดฝั่งเหนือ)",
+          "vi": "Điểm đón xe công nghệ (bãi phía bắc)",
+          "ko": "차량 공유 승차장 (북쪽 주차장)",
+          "ja": "配車サービス乗車場（北側駐車場）",
+          "es": "Recogida de viajes compartidos (lote norte)",
+          "hi": "राइडशेयर पिक-अप (उत्तरी पार्किंग)"
+        }
+      }
+    ]
   }
 }
