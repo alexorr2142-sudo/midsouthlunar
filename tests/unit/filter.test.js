@@ -22,7 +22,7 @@ describe('UT-3 filterSchedule (FR-4)', () => {
   })
 
   it('returns an empty list, not an error, when nothing matches', () => {
-    expect(filterSchedule(schedule.items, { day: 'day1', stage: 'market' })).toEqual([])
+    expect(filterSchedule(schedule.items, { day: 'day1', stage: 'market', type: 'performance' })).toEqual([])
   })
 
   it('does not mutate the source array', () => {

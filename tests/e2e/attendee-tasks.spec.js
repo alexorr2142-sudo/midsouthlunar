@@ -57,8 +57,8 @@ test.describe('IT-2 schedule filters, vendor search, language persistence', () =
     }
     await expect(page.getByTestId('schedule-count')).toContainText(`${n} events`)
 
-    // Day 1 has nothing at the market: empty state, then clear restores everything.
-    await page.goto('/schedule?day=day1&stage=market')
+    // No performances happen at the market: empty state, then clear restores everything.
+    await page.goto('/schedule?day=day1&stage=market&type=performance')
     await expect(page.getByTestId('schedule-empty')).toBeVisible()
     await page.getByTestId('schedule-empty').getByRole('button', { name: 'Clear filters' }).click()
     await expect(page.getByTestId('schedule-item')).toHaveCount(total)

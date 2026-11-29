@@ -87,6 +87,9 @@ describe('UT-10 Yang Yang Cloudflare Worker', () => {
     const handler = createWorkerHandler({ fetchImpl: vi.fn(async () => geminiReply()) })
     expect((await call(handler, { origin: 'https://evil.example' })).status).toBe(403)
     expect(await (await call(handler, { origin: 'https://evil.example' })).json()).toEqual({ error: 'origin_not_allowed' })
+    // D-20: a refused origin must not be echoed back, or that site could read the reply.
+    expect((await call(handler, { origin: 'https://evil.example' })).headers.get('access-control-allow-origin')).toBeNull()
+    expect((await call(handler, { method: 'GET', path: '/api/chat/status', origin: 'https://evil.example' })).headers.get('access-control-allow-origin')).toBeNull()
     expect((await call(handler, { origin: null })).status).toBe(403)
     expect((await call(handler, { origin: `${SITE}/midsouthlunar` })).status).toBe(403)
     const preflight = await call(handler, { method: 'OPTIONS', origin: 'https://midsouthlunar.org' })

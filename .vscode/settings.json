@@ -1,0 +1,11 @@
+{
+  "vitest.enable": true,
+  "vitest.commandLine": "npx vitest",
+  "playwright.reuseBrowser": false,
+  "playwright.showTrace": true,
+  "files.associations": { "*.jsonc": "jsonc" },
+  "files.exclude": { "**/node_modules": true, "dist": true },
+  "search.exclude": { "docs/perf/*.json": true, "package-lock.json": true },
+  "editor.formatOnSave": false,
+  "json.schemas": []
+}

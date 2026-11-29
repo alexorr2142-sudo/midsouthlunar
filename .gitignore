@@ -13,3 +13,4 @@ dist-preview
 !.env.example
 .dev.vars
 .wrangler/
+playwright-report-prod

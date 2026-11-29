@@ -13,11 +13,13 @@
     "test:unit:watch": "vitest",
     "test:e2e": "playwright test",
     "test:perf": "node scripts/perf.mjs",
-    "test:report": "vitest run --reporter=json --outputFile=test-results/unit.json; playwright test --reporter=json > test-results/e2e.json; node scripts/perf.mjs",
+    "test:report": "mkdir -p test-results && vitest run --reporter=default --reporter=json --outputFile=test-results/unit.json && PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/e2e.json playwright test --reporter=list,json; node scripts/perf.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "chat": "node --env-file-if-exists=.env server/chat.mjs",
     "chat:worker": "wrangler dev",
-    "chat:deploy": "wrangler deploy"
+    "chat:deploy": "wrangler deploy",
+    "test:prod": "playwright test -c playwright.prod.config.js",
+    "test:all": "npm run test:unit && npm run test:e2e && npm run test:perf"
   },
   "dependencies": {
     "react": "^19.2.8",
@@ -25,6 +27,7 @@
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^7.0.1",

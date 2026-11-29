@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Test: unit (Vitest)", "type": "npm", "script": "test:unit", "group": "test", "problemMatcher": [] },
+    { "label": "Test: integration (Playwright)", "type": "npm", "script": "test:e2e", "group": "test", "problemMatcher": [] },
+    { "label": "Test: performance (Lighthouse + budgets)", "type": "npm", "script": "test:perf", "group": "test", "problemMatcher": [] },
+    { "label": "Test: everything + report", "type": "npm", "script": "test:all", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "Test: production smoke (live site)", "type": "npm", "script": "test:prod", "group": "test", "problemMatcher": [] },
+    { "label": "Lint", "type": "npm", "script": "lint", "problemMatcher": [] },
+    { "label": "Dev server", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": [] }
+  ]
+}

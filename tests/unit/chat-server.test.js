@@ -97,7 +97,7 @@ describe('protected chat provider contract', () => {
 
     // Second pass: every model is overloaded on the first pass, the primary recovers on the second.
     let pass = 0
-    const flaky = async (url) => { pass++; return pass <= 3 ? { ok: false, status: 503 } : answerResponse('Recovered.') }
+    const flaky = async () => { pass++; return pass <= 3 ? { ok: false, status: 503 } : answerResponse('Recovered.') }
     await expect(serviceWith(flaky, { fallbackModels: 'gemini-3.5-flash-lite,gemini-2.5-flash-lite' }).ask(question)).resolves.toEqual({ text: 'Recovered.' })
     expect(pass).toBe(4)
 
