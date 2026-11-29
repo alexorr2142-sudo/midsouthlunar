@@ -10,7 +10,7 @@ We describe our testing to another project team, they try the live site and read
 >
 > Testing found nine real problems. The two we would point to: the chat assistant took over three seconds to answer its first question on a slow phone, now under half a second; and the chat server was telling every website it was allowed to read its error messages. The test report lists all nine with the fix for each.
 >
-> A failing test now stops a deploy, so a broken edit cannot reach the live site.
+> A failing unit or integration test now stops a deploy, so a broken edit cannot reach the live site.
 
 ## 2. What we ask them to do
 
