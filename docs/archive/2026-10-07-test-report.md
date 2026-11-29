@@ -1,6 +1,6 @@
 # Test report (Thursday lab)
 
-This is the historical October 7 baseline report. For the October 8 comparison changes and current results, see [COMPARISON_TEST_REPORT.md](COMPARISON_TEST_REPORT.md); for the October 9 check of whether Gemini is actually wired to Yang Yang (finding D-12 and the new Cloudflare Worker), see [CHAT_WIRING_REPORT.md](CHAT_WIRING_REPORT.md). The baseline's test counts, bundle figures and placeholder-link expectations do not describe the updated build.
+This is the historical October 7 baseline report (Week 7). The current report is [docs/TEST_REPORT.md](../TEST_REPORT.md). For the October 8 comparison changes and current results, see [2026-10-08-comparison-test-report.md](2026-10-08-comparison-test-report.md); for the October 9 check of whether Gemini is actually wired to Yang Yang (finding D-12 and the new Cloudflare Worker), see [2026-10-09-chat-wiring-report.md](2026-10-09-chat-wiring-report.md). The baseline's test counts, bundle figures and placeholder-link expectations do not describe the updated build.
 
 **Project:** Mid-South Lunar New Year Festival website · **Date:** October 7, 2026 (updated for artwork and chatbot) · **Build:** `main` after the Tuesday lab review fixes
 **Team:** Alex Orr, Dee Dee Gan, Gabrielle Richardson, Wang Liao · MIS 7623, University of Memphis

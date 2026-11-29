@@ -4,14 +4,14 @@ The AI agent generated the diagram below from the code after the first build. We
 
 ![Architecture after review](architecture.png)
 
-Source: `architecture.mmd` (Mermaid, renders on GitHub). The pre-review version is in `architecture-before.mmd` / `architecture-before.png`.
+Source: `architecture.mmd` (Mermaid, renders on GitHub). The pre-review version is in `archive/architecture-before.mmd` / `archive/architecture-before.png`.
 
 ## Update: artwork and chatbot (October 7)
 
 The artwork and default chatbot remain compatible with static hosting. The optional AI service described below is separate from GitHub Pages.
 
 - **Artwork is code.** The icon set, the goat mascot, and the background patterns are SVG inside React components and a CSS data URI, so there are no image files to host, license, or lose. The patterns cost about 6 kB of CSS.
-- **The local chatbot runs in the browser.** `ChatWidget` loads the panel and engine lazily. The seven-language knowledge base and website JSON supply local answers. Event-location questions read the canonical venue data before activity lookup. An optional public `VITE_CHAT_API_URL` points to a separate protected Node service with server-only credentials; failures fall back locally. Clearing or switching language aborts requests and suppresses stale responses. See `CHAT_SETUP.md` for the current service architecture.
+- **The local chatbot runs in the browser.** `ChatWidget` loads the panel and engine lazily. The nine-language knowledge base and website JSON supply local answers. Event-location questions read the canonical venue data before activity lookup. An optional public `VITE_CHAT_API_URL` points to a separate protected Node service with server-only credentials; failures fall back locally. Clearing or switching language aborts requests and suppresses stale responses. See `CHAT_SETUP.md` for the current service architecture.
 - **Bundle after the change:** main 328 kB raw / 107 kB gzip, inside the 350 / 110 budget. Lighthouse performance 98 to 99, accessibility 100.
 
 ## Update: chat service hosting (October 9)
@@ -35,7 +35,7 @@ The first diagram showed `main.jsx` feeding every page from one 316 kB file. A v
 
 **Change:** route-level code splitting with `React.lazy`. Home stays in the main bundle because it is the landing page; the other five pages load on demand.
 
-**Did it work better?** Partly. The main bundle dropped from 316 kB to 291 kB (gzip 102 kB to 95 kB) and the five page chunks are 1 to 11 kB each. The remaining 291 kB is React, React Router, and the Home page itself, so the split helps the schedule and vendor pages but does not transform load time. The honest conclusion is that the biggest cost is the framework, which was a deliberate choice for maintainability, and the site is still well within the performance budget (see `TEST_REPORT.md`). If this ever mattered, the next step would be swapping React Router for a smaller router, not more splitting.
+**Did it work better?** Partly. The main bundle dropped from 316 kB to 291 kB (gzip 102 kB to 95 kB) and the five page chunks are 1 to 11 kB each. The remaining 291 kB is React, React Router, and the Home page itself, so the split helps the schedule and vendor pages but does not transform load time. The honest conclusion is that the biggest cost is the framework, which was a deliberate choice for maintainability, and the site is still well within the performance budget (see `TEST_REPORT.md`, PT-2). If this ever mattered, the next step would be swapping React Router for a smaller router, not more splitting.
 
 ### Finding 2: the time-zone offset was hard-coded (fixed)
 

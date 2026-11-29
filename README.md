@@ -8,7 +8,7 @@ Built as the group project for MIS 7623 (AI-Assisted Application Development for
 
 ## What it is
 
-A static website in nine languages (English, 简体中文, 繁體中文, 日本語, 한국어, ไทย, Tiếng Việt, Español, हिन्दी) with six pages: Home, Schedule, Vendors, Tickets & Visit, Get Involved, and About. English is the default; language choice persists. There is no database, sign-in, or analytics. Local chatbot mode needs no server. An optional protected AI service supports broader cultural questions. See `docs/requirements` for the original requirements and `docs/COMPARISON_REVIEW.md` for the comparison improvements.
+A static website in nine languages (English, 简体中文, 繁體中文, 日本語, 한국어, ไทย, Tiếng Việt, Español, हिन्दी) with six pages: Home, Schedule, Vendors, Tickets & Visit, Get Involved, and About. English is the default; language choice persists. There is no database, sign-in, or analytics. Local chatbot mode needs no server. An optional protected AI service supports broader cultural questions. Requirements are in `docs/requirements` (Draft 5). MCCC staff should start with the [owner's guide](docs/OWNERS_GUIDE.md) ([中文](docs/OWNERS_GUIDE.zh.md)).
 
 The confirmed 2027 Eventbrite listing and Google Forms URLs have not been supplied. Their fields are blank and the UI shows a pending message. Add specific event/form URLs in `event.json` when available; generic homepages are deliberately rejected.
 
@@ -17,8 +17,8 @@ The confirmed 2027 Eventbrite listing and Google Forms URLs have not been suppli
 - React 19 + Vite 8 + Tailwind CSS 4
 - React Router (client-side routing with a `404.html` redirect for GitHub Pages)
 - Content lives in JSON under `src/data/` (event facts, schedule, vendors) and `src/i18n/` (all UI strings, one file per language)
-- Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`
-- Tests: Vitest (unit), Playwright (integration), Lighthouse (performance). See `docs/TEST_REPORT.md`.
+- Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`, only after unit and integration tests pass
+- Tests: Vitest (unit), Playwright + axe-core (integration and accessibility), Lighthouse (performance), and production smoke tests against the live site. See [docs/TEST_PLAN.md](docs/TEST_PLAN.md) and [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ## Run it locally
 
@@ -28,7 +28,11 @@ npm run dev        # http://localhost:5173
 npm run build      # production build into dist/
 npm run preview    # serve the production build
 npm test           # unit + integration tests
+npm run test:perf  # Lighthouse on all six pages, bundle budgets, chat speed
+npm run test:prod  # read-only smoke test of the live site
 ```
+
+Opening the folder in VS Code offers the recommended test extensions; the Testing sidebar then lists every unit and integration test, and Terminal → Run Task has one task per test layer (see `.vscode/`).
 
 ## Editing content (no code needed)
 
@@ -40,7 +44,8 @@ npm test           # unit + integration tests
 | English text | `src/i18n/en.json` |
 | Simplified / Traditional Chinese text | `src/i18n/zh.json`, `zh-Hant.json` |
 | Thai text | `src/i18n/th.json` |
-| Vietnamese, Korean, Japanese text | `src/i18n/vi.json`, `ko.json`, `ja.json` |
+| Vietnamese, Korean, Japanese, Spanish, Hindi text | `src/i18n/vi.json`, `ko.json`, `ja.json`, `es.json`, `hi.json` |
+| Venue zone map (areas, entrances, parking) | `src/data/event.json` → `venueMap` |
 
 Every item in the data files has `en`, `zh`, `zh-Hant`, `th`, `vi`, `ko`, `ja`, `es`, and `hi` values. The unit tests fail if a language is missing, so run `npm run test:unit` after editing. Changes merged into `main` trigger deployment. Translations are drafts pending native-speaker review.
 

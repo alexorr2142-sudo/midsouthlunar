@@ -167,3 +167,19 @@ One structured prompt per module, following the Role / Context / Task / Constrai
 **Output:** server/worker.mjs, server/policy.mjs (extracted from http.mjs, re-exported for compatibility), wrangler.jsonc, .github/workflows/chat-worker.yml, tests/unit/chat-worker.test.js (UT-10), docs/CHAT_WIRING_REPORT.md, updates to CHAT_SETUP.md, README.md, TEST_REPORT.md, ARCHITECTURE.md and requirements Draft 4 (HO-13).
 
 **Result:** Live site confirmed to have no AI path (D-12). Chain verified end to end on phone and desktop with a stand-in provider; the Node service and the Worker both reach Google and fail only on the invalid key. 111 unit tests pass. Activation is a six-step checklist for the account owner; the Worker workflow does nothing until the secrets exist.
+
+## Module 10: Week 13 testing lab (requirements check, full test suite, production)
+
+**Role:** You are the test lead for a finished static festival website that is about to be handed to its owner.
+
+**Context:** The site, the chat assistant and the Worker were built in Weeks 5 to 9. The requirements document in the repo was still Draft 3 while the team worked from Draft 4, and Spanish and Hindi had been added since. Week 7 had two test cases per layer.
+
+**Task:** Check every requirement in Draft 4 against the code and list the gaps. Generate test cases from the requirements so that every Must and Should has at least one automated test, in unit, integration and performance layers. Validate each case against the running site before trusting it. Run everything, fix what fails, add production smoke tests and GitHub Actions workflows, write the test plan and report, and prepare the peer-review kit.
+
+**Constraints:** Do not weaken a test to make it pass; when a test and the site disagree, decide which is wrong and say why. Mock Gemini so no quota is spent. Production checks must be read-only. Translations are drafts for native review.
+
+**Output:** tests/unit/requirements.test.js, tests/unit/venue-map.test.jsx, tests/e2e/requirements.spec.js, tests/e2e/perf-ui.spec.js, tests/smoke/prod.spec.js, playwright.prod.config.js, scripts/perf.mjs (all six pages, PT-1 to PT-4), .github/workflows/ci.yml and production-smoke.yml, deploy gate, .vscode/ test workspace, src/components/VenueMap.jsx (FR-12), docs/TEST_PLAN.md, TEST_REPORT.md, PEER_FEEDBACK.md, OWNERS_GUIDE.md (+ Chinese), requirements Draft 5.
+
+**What a human had to fix or decide:** six drafted test cases were wrong (TEST_PLAN.md Section 4), including one Week 7 test that had been treating a content gap as expected behaviour. The team decides whether the AI-drafted Chinese owner's guide and the new FAQ translations go live after native review.
+
+**Result:** 146 unit tests, 88 integration runs and 53 performance checks pass. Nine defects fixed (D-13 to D-21), the largest being a 3.4-second first chat answer on a slow phone (now 0.48 s) and a CORS header on the live chat Worker that trusted every website.
